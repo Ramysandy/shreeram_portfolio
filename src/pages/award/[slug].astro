@@ -9,20 +9,20 @@ export function getStaticPaths() {
 function getAwardData(slug: string) {
   const d: Record<string, any> = {
     '3ducate': {
-      title: '3Ducate', headline: 'AR Anatomical Platform Wins First Place at HawkHack 2025',
-      award: '1st Place', hackathon: 'HawkHack 2025', date: 'January 2025', location: 'Raleigh, NC',
-      tags: ['Python', 'AR', 'Computer Vision', 'Generative AI'], category: 'EDTECH & AR',
-      overview: '3Ducate layers augmented reality over anatomical models with AI explanations on demand. Led a four-member team to first place at HawkHack 2025 among 30 competing teams.',
-      problem: 'Medical education relies on textbooks and 2D diagrams. Students struggle to understand 3D anatomy without expensive physical models or cadaver lab access.',
-      solution: 'An AR system that detects surfaces in real-time and overlays detailed anatomical models. Students tap any structure to receive a Gemini-powered natural language explanation instantly.',
-      impact: 'First place prize among 30 teams. Invitation to pitch at Carolina LaunchPad. Recognized for innovation and technical execution by industry judges.',
+      title: '3Ducate', headline: 'AR Anatomy Platform Wins First Place at HawkHack 2025',
+      award: '1st Place', hackathon: 'HawkHack 2025', date: '2025', location: 'Hackathon',
+      tags: ['Python', 'React', 'Three.js', 'MediaPipe', 'Gemini'], category: 'EDTECH & AR',
+      overview: 'Interactive AR anatomy platform built by a four-person team. React, Three.js, and MediaPipe handle the immersive view. A Gemini explanation engine makes the structures easier to understand. First place at HawkHack 2025.',
+      problem: 'Anatomy is spatial. Flat diagrams make structures hard to inspect, and most digital tools do not explain what a learner is looking at.',
+      solution: 'The team combined computer vision with immersive 3D interactions and a Gemini-powered explanation engine, then shipped a working prototype under hackathon constraints.',
+      impact: 'First place at HawkHack 2025 for an AR anatomy platform with generative educational explanations.',
       features: [
-        { title: 'Real-time Surface Detection', desc: 'Uses ARKit/ARCore to anchor models precisely onto physical surfaces.' },
-        { title: 'AI-Powered Explanations', desc: 'Gemini API generates contextual explanations for any selected anatomical structure on demand.' },
-        { title: 'Multi-Model Library', desc: 'Complete library from skeletal to muscular and vascular systems.' },
-        { title: 'Judges Awarded', desc: 'First place for innovation and technical execution among all 30 submissions.' },
+        { title: 'Immersive 3D Anatomy', desc: 'React and Three.js render anatomical models learners can inspect in an augmented scene.' },
+        { title: 'MediaPipe Vision', desc: 'Computer vision drives the interaction between the learner and the model.' },
+        { title: 'Gemini Explanations', desc: 'A generative explanation engine produces educational responses for selected structures.' },
+        { title: 'Team Delivery', desc: 'Four people split frontend, AI integration, and feature work and left with a working prototype.' },
       ],
-      techStack: { 'Frontend': ['React Native', 'ARKit', 'ARCore'], 'AI / ML': ['Google Gemini API', 'OpenCV'], 'Backend': ['Python', 'FastAPI'], 'Infrastructure': ['GCP Cloud Run', 'Firebase'] },
+      techStack: { 'Frontend': ['React', 'Three.js'], 'AI / Vision': ['Gemini API', 'MediaPipe', 'Computer Vision'], 'Language': ['Python', 'Generative AI'] },
       images: ['/images/projects/3ducate-1.jpeg','/images/projects/3ducate-2.jpeg','/images/projects/3ducate-3.jpeg','/images/projects/3ducate-4.jpeg'],
     },
     'siteiq': {

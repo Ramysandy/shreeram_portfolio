@@ -3,121 +3,89 @@ import '../styles/global.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const today = new Date();
-const edition = today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+const editionMonth = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-// Award-winning projects showcase
-const awardProjects = [
+const selectedWork = [
   {
     slug: '3ducate',
-    headline: 'AR Anatomical Platform Wins First Place With Generative AI Contextual Explanations',
-    deck: '3Ducate layers augmented reality over anatomical models, with an AI layer that explains any structure in natural language on demand.',
-    tags: ['Python', 'AR', 'Computer Vision', 'Generative AI'],
+    path: 'award',
+    headline: 'AR Anatomy Platform Takes First Place with a Gemini Explanation Engine',
+    deck: '3Ducate is an interactive AR learning platform built with React, Three.js, and MediaPipe, with generative explanations for anatomical structures.',
+    tags: ['Python', 'React', 'Three.js', 'MediaPipe', 'Gemini'],
     award: '1st Place — HawkHack 2025',
-    awardType: 'gold',
     col: 'EDTECH & AR',
-    body: 'Led a four-member team to build an AR educational platform capable of overlaying anatomical models on real-world surfaces and answering student questions with Generative AI explanations. Judges awarded first place for innovation and technical execution among all submissions.',
-  },
-  {
-    slug: 'siteiq',
-    headline: 'Autonomous AI Agent Delivers Invest/Avoid Verdicts on NYC Real Estate in Seconds',
-    deck: 'SiteIQ fuses geospatial mapping, live transit data, and generative AI to produce structured investment reports — automating what once took analysts hours.',
-    tags: ['Python', 'Geospatial APIs', 'Generative AI'],
-    award: '3rd Place — Anti-Slopathon, Mar 2026',
-    awardType: 'bronze',
-    col: 'REAL ESTATE & AI',
-    body: 'The platform ingests live NYC transit feeds, zoning data, and property records into a geospatial pipeline, feeding an autonomous reasoning agent that issues a binary Invest/Avoid verdict with a structured supporting report.',
-  },
-  {
-    slug: 'pinpoint',
-    headline: 'Decentralized Protocol Anchors Physical Reality Against Deepfakes via Solana Blockchain',
-    deck: 'Pin Point immutably stamps location-verified media on-chain with on-device ML filtering — shipped end-to-end in 24 hours.',
-    tags: ['On-device ML', 'Solana', 'Blockchain'],
-    award: 'Best Use of Solana — QuackHacks, Feb 2026',
-    awardType: 'silver',
-    col: 'WEB3 & SECURITY',
-    body: 'Deepfake proliferation demanded a trustless answer. Pin Point anchors ML-filtered, GPS-stamped media to a Solana reputation ledger, creating an unforgeable audit trail. Shipped in 24 hours.',
-  },
-];
-
-// Featured blogs
-const blogs = [
-  {
-    date: 'April 2026',
-    title: 'Shipping AI Systems in Days, Not Months: A Practitioner\'s Playbook',
-    excerpt: 'How disciplined sprint execution, cloud-native architecture, and clear architectural ownership compress deployment timelines by 10x.',
-    tags: ['AI', 'Engineering', 'DevOps'],
-  },
-  {
-    date: 'March 2026',
-    title: 'Building Autonomous Agents with Local LLMs and Geospatial Pipelines',
-    excerpt: 'Deep dive into designing reasoning agents that fuse external data sources (APIs, BigQuery, Solana) for autonomous decision-making in production.',
-    tags: ['AI Agents', 'LLMs', 'Architecture'],
-  },
-];
-
-// Other projects
-const otherProjects = [
-  {
-    slug: 'piggilytics',
-    headline: 'AI Financial Platform Generates Video Explainers of Your Spending Behavior',
-    deck: 'Piggilytics AI automates statement parsing, builds live dashboards, and produces AI-narrated video breakdowns of personal finance patterns.',
-    tags: ['Python', 'Flask', 'PyTorch', 'Gemini API'],
-    col: 'FINTECH',
-    body: 'Using NLP models and the Gemini API, the platform transforms raw bank statements into structured analytics and automatically generates spoken-word video reports — making financial data comprehensible and actionable for non-technical users.',
-  },
-  {
-    slug: 'dealscout',
-    headline: 'Full-Stack Price Comparison App Goes from Figma Wireframe to Azure Production in Two Weeks',
-    deck: 'Deal Scout proves that disciplined Agile sprints and modern cloud tooling can compress deployment timelines by an order of magnitude.',
-    tags: ['React', 'Python', 'Azure'],
-    col: 'E-COMMERCE',
-    body: 'Starting from a Figma wireframe, the full-stack application — including web-scraping pipelines, a React frontend, and Azure deployment infrastructure — was conceived, designed, built, and shipped in under fourteen days.',
   },
   {
     slug: 'covpred',
-    headline: 'Year-Long Thesis Builds End-to-End Epidemiology & Genomics Analytics Platform',
-    deck: 'CovPred integrates public health, DNA, and research datasets with AI-generated official reports and epidemic-spread dashboards.',
-    tags: ['Python', 'CDC APIs', 'Gemini API', 'Bioinformatics'],
-    col: 'RESEARCH',
-    body: 'Drawing on CDC feeds, government datasets, and genomic databases, CovPred visualizes DNA mutation patterns alongside epidemic-spread trajectories. Automated report generation via Gemini API allows public health insights to be compiled without manual writing overhead.',
+    path: 'project',
+    headline: 'Public-Health Platform Fuses CDC, Mortality, Wastewater, and Genomic Data',
+    deck: 'CovPred consolidates epidemiological and genomic datasets through API-driven ETL, then supports monitoring and analytical reporting.',
+    tags: ['Python', 'Flask', 'React', 'SQL', 'Biopython'],
+    award: 'Computational Research',
+    col: 'PUBLIC HEALTH',
   },
 ];
 
-// Comprehensive skills
+const publications = [
+  {
+    venue: 'IEEE Xplore',
+    title: 'Multimodal Fusion for Brain Medical Image Segmentation using MMSegNet',
+  },
+  {
+    venue: 'IEEE Xplore',
+    title: 'Innovative Approaches in Cataract Detection',
+  },
+  {
+    venue: 'SSRN',
+    title: 'Comprehensive Analysis of Hemoglobin Gene Variations',
+  },
+  {
+    venue: 'ProQuest',
+    title: 'GenAI Genomic Outbreak Intelligence System',
+  },
+];
+
 const skills = {
-  'Languages': ['Python', 'JavaScript', 'SQL', 'C', 'TypeScript'],
-  'AI/ML': ['Vertex AI', 'OpenAI API', 'Gemini API', 'LLM Agents', 'RAG Systems', 'PyTorch', 'NLP', 'Embeddings', 'Computer Vision'],
-  'Cloud & Infra': ['GCP (Cloud Run)', 'BigQuery', 'Cloud Functions', 'Pub/Sub', 'AWS Lambda', 'Azure', 'Docker', 'Kubernetes'],
-  'Frontend': ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Flask', 'FastAPI'],
-  'Data & ML Eng': ['ETL Pipelines', 'Data Science', 'Bioinformatics', 'Feature Engineering', 'Model Training', 'Analytics'],
-  'DevOps & Tools': ['CI/CD (GitHub Actions)', 'Cloud Build', 'Monitoring', 'Git', 'Agile/Scrum', 'TDD', 'REST APIs'],
+  'Languages': ['Python', 'SQL', 'JavaScript', 'TypeScript', 'C++'],
+  'Backend': ['FastAPI', 'Flask', 'REST APIs', 'React', 'PostgreSQL', 'MySQL'],
+  'Generative AI': ['LLMs', 'Multi-Agent Systems', 'RAG', 'LLM Evaluation', 'Prompt Engineering', 'Gemini API', 'OpenAI API', 'LangChain'],
+  'Machine Learning': ['PyTorch', 'Scikit-learn', 'Transformers', 'NLP', 'Computer Vision', 'Multimodal Learning'],
+  'Data': ['ETL Pipelines', 'Pandas', 'NumPy', 'Biopython', 'Data Validation', 'SQL Analytics'],
+  'Infrastructure': ['Docker', 'Git', 'Linux/Unix', 'CUDA', 'Automated Testing', 'CI/CD'],
 };
 
 const experience = [
   {
+    slug: 'nyu-research',
+    role: 'AI Researcher — LLM Security & Evaluation',
+    company: 'NYU Tandon School of Engineering',
+    location: 'New York, USA',
+    dates: 'Aug 2024 – Present',
+    gist: 'Studies how natural-language instructions change the security and reliability of LLM coding agents, and builds Python evaluation frameworks to measure that behavior.',
+  },
+  {
     slug: 'wow-payments',
-    role: 'Software Engineering Intern (Data & Backend)',
+    role: 'AI Software Engineer',
     company: 'WOW Payments',
     location: 'New York, USA',
-    dates: 'May – Aug 2025',
-    gist: 'Shipped production-grade CRM platform (Python, PHP, SQL) improving task execution by 41%. Reduced client onboarding from 3 days to 12 hours via backend optimization. Built orchestration pipelines lifting delivery accuracy to 98%.',
-    bullets: [
-      'Designed and deployed CRM platform; improved throughput by 41%.',
-      'Reduced onboarding latency from 3 days to 12 hours.',
-      'Built orchestration pipelines; lifted accuracy to 98%.',
-    ],
+    dates: 'May 2025 – Aug 2025',
+    gist: 'Built FastAPI services and multi-agent email outreach, and cut backend verification turnaround from three days to under 12 hours.',
   },
   {
     slug: 'virtusa',
-    role: 'AI & ML Engineering Intern',
+    role: 'Data & AI Systems Analyst',
     company: 'Virtusa',
     location: 'Chennai, India',
-    dates: 'Aug – Dec 2023',
-    gist: 'Re-architected ETL pipelines scaling ingestion from 35% to 96%. Built NLP systems for ESG sentiment analysis across 300+ companies in distributed GCP environment.',
-    bullets: [
-      'Scaled ETL throughput from 35% to 96%.',
-      'Built NLP systems for 300+ company ESG analysis.',
-    ],
+    dates: 'Aug 2023 – Dec 2023',
+    gist: 'Built Python and SQL ETL pipelines and a vendor carbon-footprint dashboard. Validation work contributed to a reported 58% gain in data input consistency.',
+  },
+  {
+    slug: 'urbaser-sumeet',
+    role: 'Software Engineer',
+    company: 'Urbaser Sumeet',
+    location: 'Chennai, India',
+    dates: 'Feb 2023 – Oct 2023',
+    gist: 'Built internal admin and reporting tools in Python, React, and SQL, and automated record validation with UiPath.',
   },
 ];
 ---
@@ -127,8 +95,8 @@ const experience = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shreeram Sankar — AI Builder, Full-Stack Engineer, Rapid Prototyper. Portfolio." />
-  <title>The Shreeram Chronicle — AI Builder & Engineer</title>
+  <meta name="description" content="Shreeram Sankar — AI/ML Engineer specializing in generative AI, multi-agent systems, LLM evaluation, and Python backends. M.S. Computer Science, NYU Tandon." />
+  <title>Shreeram Sankar — AI/ML Engineer</title>
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,7 +112,7 @@ const experience = [
   <nav class="sticky top-0 z-50 bg-paper border-b-2 border-ink no-print" aria-label="Site navigation">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-9">
       <div class="flex items-center gap-6 overflow-x-auto">
-        {['Lead Story', 'Dispatches', 'Awards', 'Projects', 'Skills', 'Contact'].map(sec => (
+        {['Lead Story', 'Dispatches', 'Selected Work', 'Research', 'Skills', 'Contact'].map(sec => (
           <a
             href={`#${sec.toLowerCase().replace(/ /g, '-')}`}
             class="font-mono text-caption uppercase tracking-widest text-ink-faded hover:text-accent-sepia whitespace-nowrap transition-colors duration-150"
@@ -166,8 +134,8 @@ const experience = [
       <div class="rule-thick mb-1"></div>
       <div class="flex items-center justify-between mb-1">
         <span class="font-mono text-caption uppercase tracking-widest text-ink-faded">Est. 2020 · New York, NY</span>
-        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded hidden sm:block">Vol. VII, No. 4</span>
-        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded text-right">April 2026</span>
+        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded hidden sm:block">Vol. VII</span>
+        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded text-right">{editionMonth}</span>
       </div>
       <div class="rule-thin mb-2"></div>
 
@@ -180,14 +148,14 @@ const experience = [
           Shreeram Chronicle
         </h1>
         <p class="font-mono text-caption uppercase tracking-[0.35em] text-ink-faded mt-2 relative z-10">
-          AI&nbsp;Builder&nbsp;·&nbsp;Full‑Stack&nbsp;Engineer&nbsp;·&nbsp;Rapid&nbsp;Prototyper
+          AI/ML&nbsp;Engineer&nbsp;·&nbsp;Generative&nbsp;AI&nbsp;·&nbsp;Multi‑Agent&nbsp;Systems
         </p>
       </div>
 
       <div class="flex items-center gap-4 py-2 border-b border-ink flex-wrap">
         <span class="ink-stamp animate-stamp">Breaking</span>
         <p class="font-serif italic text-deck text-ink-light text-balance">
-          "Full-stack engineer ships 20+ production systems in days, not months — 5× hackathon winner, zero setup cost, maximum impact."
+          "AI/ML engineer focused on generative AI, multi-agent systems, LLM evaluation, and Python systems that hold up under real workloads."
         </p>
       </div>
     </header>
@@ -200,27 +168,27 @@ const experience = [
         <div class="dateline mb-2">New York, NY — Special Report</div>
         <h2 class="font-display font-black text-ink leading-tight mb-3 text-balance"
             style="font-size: clamp(1.6rem, 4vw, 3rem);">
-          Full-Stack AI Engineer Arrives in New York to Ship Production Systems at Unprecedented Velocity
+          AI/ML Engineer Builds Generative Systems, Agent Workflows, and Evaluation Frameworks
         </h2>
         <div class="rule-thin mb-3"></div>
-        <div class="byline mb-4">By SHREERAM SANKAR · NYC, 2026</div>
+        <div class="byline mb-4">By SHREERAM SANKAR · NYC</div>
 
         <p class="font-serif text-body-print text-ink-light drop-cap mb-3">
-          Shreeram Sankar is a full-stack software engineer and AI builder currently pursuing his M.S. in Computer Science at NYU Tandon School of Engineering, backed by a B.E. from Anna University and 2+ years of production experience across New York and Chennai.
+          Shreeram Sankar is an AI/ML engineer and computer scientist completing an M.S. in Computer Science at NYU Tandon, with a B.E. from Anna University. His work sits at the intersection of generative AI, multi-agent architectures, LLM evaluation, and backend engineering.
         </p>
         <p class="font-serif text-body-print text-ink-light mb-3">
-          His toolkit spans Python, GCP, React, Vertex AI, OpenAI and Gemini APIs, LLM agents, RAG systems, CI/CD pipelines, and cloud-native architectures. He has shipped autonomous AI agents, scalable REST APIs, ETL pipelines, and LLM-integrated platforms — consistently delivering in days, not months.
+          He builds Python applications and FastAPI and Flask services, automated evaluation frameworks, and data-processing workflows. Research covers LLM security, agent reliability, deterministic validation, and hallucination mitigation.
         </p>
         <p class="font-serif text-body-print text-ink-light mb-4">
-          A 5× hackathon winner, Sankar is equally comfortable in ambiguous early-stage problems and production-grade systems requiring robustness, monitoring, and reliability. His recent roles span financial-tech CRM systems (WOW Payments) and distributed ML/ETL infrastructure for ESG analytics (Virtusa).
+          Recent work includes LLM coding-agent security research at NYU, multi-agent campaign systems at WOW Payments, ETL and carbon-footprint analytics at Virtusa, and internal data applications at Urbaser Sumeet. Published research spans medical imaging, cataract detection, hemoglobin variation, and genomic outbreak intelligence.
         </p>
 
         <!-- Stats row with vintage styling -->
         <div class="grid grid-cols-3 gap-0 border-t-2 border-b-2 border-ink py-3 mt-4">
           {[
-            { stat: '20+', label: 'Shipped Projects' },
-            { stat: '2+', label: 'Years Production' },
-            { stat: '5×', label: 'Hackathon Wins' },
+            { stat: 'M.S.', label: 'NYU Computer Science' },
+            { stat: '4', label: 'Research Papers' },
+            { stat: '1st', label: 'HawkHack 2025' },
           ].map((item, i) => (
             <div class={`text-center ${i < 2 ? 'border-r border-ink' : ''} px-2`}>
               <div class="font-display font-black text-ink" style="font-size:2.2rem;">{item.stat}</div>
@@ -234,11 +202,11 @@ const experience = [
       <div class="md:col-span-4 py-6 pl-0 md:pl-6">
         <!-- Recent Articles CTA Button -->
         <div class="border-2 border-ink p-4 mb-4 bg-paper text-center">
-          <p class="section-label mb-3 font-bold">Keep Reading</p>
-          <a href={`${base}/blogs`} class="font-display font-bold text-ink border-b-2 border-ink hover:bg-column-bg px-3 py-2 inline-block transition-all">
-            Check out my articles
+          <p class="section-label mb-3 font-bold">Research</p>
+          <a href="#research" class="font-display font-bold text-ink border-b-2 border-ink hover:bg-column-bg px-3 py-2 inline-block transition-all">
+            Four published papers
           </a>
-          <p class="text-xs text-ink-faded mt-3 italic">Shipping AI Systems in Days, Not Months</p>
+          <p class="text-xs text-ink-faded mt-3 italic">IEEE Xplore, SSRN, and ProQuest</p>
         </div>
 
         <!-- Article Image -->
@@ -252,12 +220,14 @@ const experience = [
           <div class="mb-3 pb-3 border-b border-ink">
             <p class="font-serif font-bold text-sm text-ink leading-tight">NYU Tandon School of Engineering</p>
             <p class="font-mono text-caption text-ink-faded">M.S. Computer Science</p>
-            <p class="font-mono text-caption text-ink-faded">Aug 2024 – May 2026</p>
+            <p class="font-mono text-caption text-ink-faded">Aug 2024 – May 2026 · New York</p>
+            <p class="font-serif text-xs text-ink-light mt-1">Data Science, Information Visualization, Big Data, HCI, Software Engineering</p>
           </div>
           <div>
             <p class="font-serif font-bold text-sm text-ink leading-tight">Anna University</p>
-            <p class="font-mono text-caption text-ink-faded">B.E. Computer Science</p>
-            <p class="font-mono text-caption text-ink-faded">Nov 2020 – May 2024</p>
+            <p class="font-mono text-caption text-ink-faded">B.E. Computer Science and Engineering</p>
+            <p class="font-mono text-caption text-ink-faded">Nov 2020 – May 2024 · Chennai</p>
+            <p class="font-serif text-xs text-ink-light mt-1">Algorithms, Machine Learning, Robotic Process Automation</p>
           </div>
         </div>
       </div>
@@ -276,7 +246,7 @@ const experience = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
         {experience.map((job, i) => (
-          <div class={`py-4 pr-0 ${i === 0 ? 'md:pr-8 md:border-r border-ink' : 'md:pl-8'} animate-on-scroll`} style={`animation-delay: ${i * 100}ms`}>
+          <div class={`py-5 ${i % 2 === 0 ? 'md:pr-8 md:border-r border-ink' : 'md:pl-8'} ${i < 2 ? 'md:border-b border-ink' : ''} animate-on-scroll`} style={`animation-delay: ${i * 80}ms`}>
             <span class="ink-stamp mb-3 block w-fit bg-column-bg">{job.dates}</span>
             <h3 class="font-display font-bold text-ink leading-tight mb-0.5" style="font-size:1.3rem;">{job.role}</h3>
             <p class="font-mono text-caption uppercase tracking-wider text-ink mb-2">{job.company} · {job.location}</p>
@@ -290,29 +260,47 @@ const experience = [
     <!-- ════════════════════════════════════════════
          AWARDS SECTION
     ════════════════════════════════════════════ -->
-    <section id="awards" class="py-8 border-b-2 border-ink animate-on-scroll" aria-label="Award winning projects">
+    <section id="selected-work" class="py-8 border-b-2 border-ink animate-on-scroll" aria-label="Selected projects">
       <div class="flex items-center gap-3 mb-1">
-        <span class="section-label font-bold">Award Winners</span>
+        <span class="section-label font-bold">Selected Work</span>
         <div class="flex-1 border-t-2 border-ink"></div>
-        <span class="section-label">Hackathon Champions</span>
+        <span class="section-label">Research Projects</span>
       </div>
       <div class="rule-double mb-6"></div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        {awardProjects.map((p, i) => (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        {selectedWork.map((p, i) => (
           <article class="article-card border-2 border-ink animate-on-scroll" style={`animation-delay: ${i * 80}ms`}>
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-ink text-sm">{p.award}</span>
             </div>
             <span class="section-label text-ink-faded block mb-2">{p.col}</span>
-            <h3 class="card-headline font-display font-bold text-ink leading-tight mb-2 text-balance" style="font-size:1.05rem;">
+            <h3 class="card-headline font-display font-bold text-ink leading-tight mb-2 text-balance" style="font-size:1.15rem;">
               {p.headline}
             </h3>
             <p class="font-serif italic text-body-print text-ink-faded mb-3 border-b border-ink pb-3">{p.deck}</p>
             <div class="flex flex-wrap gap-1 mt-auto">
               {p.tags.map(tag => <span class="tag-badge">{tag}</span>)}
             </div>
-            <a href={`${base}/award/${p.slug}`} class="read-more-btn">Full Case Study →</a>
+            <a href={`${base}/${p.path}/${p.slug}`} class="read-more-btn">Full Case Study →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="research" class="py-8 border-b-2 border-ink animate-on-scroll" aria-label="Research and publications">
+      <div class="flex items-center gap-3 mb-1">
+        <span class="section-label">Research & Publications</span>
+        <div class="flex-1 border-t border-ink"></div>
+        <span class="section-label">IEEE · SSRN · ProQuest</span>
+      </div>
+      <div class="rule-double mb-6"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {publications.map((paper, i) => (
+          <article class="border-2 border-ink p-5 bg-paper animate-on-scroll" style={`animation-delay: ${i * 60}ms`}>
+            <span class="section-label text-ink block mb-2">{paper.venue}</span>
+            <h3 class="font-display font-bold text-ink leading-tight" style="font-size:1.15rem;">{paper.title}</h3>
           </article>
         ))}
       </div>
@@ -321,35 +309,11 @@ const experience = [
     <!-- ════════════════════════════════════════════
          PROJECTS — OTHER DISPATCHES
     ════════════════════════════════════════════ -->
-    <section id="projects" class="py-8 border-b-2 border-ink animate-on-scroll" aria-label="Projects">
-      <div class="flex items-center gap-3 mb-1">
-        <span class="section-label">Featured Projects</span>
-        <div class="flex-1 border-t border-ink"></div>
-        <span class="section-label">Latest Shipments</span>
-      </div>
-      <div class="rule-double mb-6"></div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-        {otherProjects.map((p, i) => (
-          <article class="border-2 border-ink bg-paper flex flex-col animate-on-scroll hover:border-ink-light transition-all" style={`animation-delay: ${i * 80}ms`}>
-            <div class="p-4 flex flex-col flex-1">
-              <span class="section-label text-ink block mb-2">{p.col}</span>
-              <h3 class="font-display font-bold text-ink leading-tight mb-2 text-balance" style="font-size:1rem;">
-                {p.headline}
-              </h3>
-              <p class="font-serif italic text-body-print text-ink-faded mb-3 text-sm flex-1">{p.deck}</p>
-              <div class="flex flex-wrap gap-1 mb-3">
-                {p.tags.map((tag: string) => <span class="tag-badge">{tag}</span>)}
-              </div>
-              <a href={`${base}/project/${p.slug}`} class="font-mono text-caption uppercase tracking-wide text-ink border-b-2 border-ink hover:text-ink-light transition-colors inline-block">View Project →</a>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div class="text-center border-t border-ink pt-6">
+    <section id="projects" class="py-6 border-b-2 border-ink animate-on-scroll" aria-label="More projects">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <p class="font-serif italic text-ink-light">Additional case studies live in the project archive.</p>
         <a href={`${base}/projects`} class="font-mono text-caption uppercase tracking-widest border-2 border-ink px-6 py-3 hover:bg-ink hover:text-paper transition-all duration-200 inline-block">
-          ▶ View All Projects
+          View All Projects
         </a>
       </div>
     </section>
@@ -395,23 +359,26 @@ const experience = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
           <h2 class="font-display font-black text-ink leading-tight mb-3 text-balance" style="font-size:clamp(1.4rem,3vw,2.4rem);">
-            Got a Story Worth Building?
+            Open to AI/ML Roles and Research Collaborations
           </h2>
           <div class="rule-thin mb-4 border-ink"></div>
           <p class="font-serif text-body-print text-ink-light drop-cap mb-4">
-            The Chronicle is always looking for stories worth shipping. Whether you need an autonomous agent in a week, a production ETL redesigned overnight, or a full-stack application completed before your competitor, this desk picks up every assignment.
+            I build generative AI systems, multi-agent workflows, evaluation frameworks, and Python backends. Happy to talk about full-time roles, research, and applied machine-learning work.
           </p>
           <p class="font-serif text-body-print text-ink-light mb-6">
-            Open to full-time roles, consulting engagements, and collaborations that push the boundaries of what's possible with modern AI, cloud infrastructure, and rapid iteration.
+            Based in New York. M.S. in Computer Science at NYU Tandon, expected May 2026.
           </p>
 
           <div class="border-2 border-ink p-4 bg-paper-cream">
-            <p class="section-label text-ink font-bold mb-3">Primary Wire</p>
+            <p class="section-label text-ink font-bold mb-3">Direct Line</p>
             <a href="mailto:sshreeramsankar@gmail.com" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-lg underline underline-offset-2 block mb-2">
               sshreeramsankar@gmail.com
             </a>
+            <a href="tel:+15513626598" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-lg underline underline-offset-2 block mb-2">
+              +1 (551) 362-6598
+            </a>
             <p class="font-serif text-body-print text-ink-light">
-              For opportunities, inquiries, or to discuss your next ambitious project.
+              For roles, research conversations, and project inquiries.
             </p>
           </div>
         </div>
@@ -428,8 +395,11 @@ const experience = [
                 <a href="mailto:sshreeramsankar@gmail.com" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-base block underline underline-offset-2">
                   Send Email
                 </a>
-                <a href="#projects" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-base block underline underline-offset-2">
-                  Explore Projects
+                <a href="tel:+15513626598" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-base block underline underline-offset-2">
+                  +1 (551) 362-6598
+                </a>
+                <a href="#selected-work" class="font-serif font-bold text-ink hover:text-ink-light transition-colors text-base block underline underline-offset-2">
+                  Selected Work
                 </a>
               </div>
             </div>
@@ -457,6 +427,13 @@ const experience = [
             class="font-mono text-caption uppercase tracking-widest text-ink opacity-60 hover:opacity-100 transition-all duration-150"
           >
             Email
+          </a>
+          <span class="text-ink opacity-30">·</span>
+          <a
+            href="tel:+15513626598"
+            class="font-mono text-caption uppercase tracking-widest text-ink opacity-60 hover:opacity-100 transition-all duration-150"
+          >
+            Phone
           </a>
           <span class="text-ink opacity-30">·</span>
           <a

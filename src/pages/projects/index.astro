@@ -4,6 +4,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const projects = [
   {
+    slug: '3ducate', headline: 'AR Anatomy Platform with a Gemini Explanation Engine',
+    deck: 'Four-person team. React, Three.js, and MediaPipe for immersive anatomy, plus a Gemini explanation engine. First place at HawkHack 2025.',
+    thumb: '/images/projects/3ducate-1.jpeg',
+    tags: ['Python', 'React', 'Three.js', 'MediaPipe'], award: '1st Place — HawkHack 2025', col: 'EDTECH & AR', date: '2025',
+  },
+  {
+    slug: 'covpred', headline: 'Public-Health and Genomic Data Analytics Platform',
+    deck: 'API-driven ETL over CDC and government data. Epidemiology, mortality, wastewater, and genomics in one reporting surface.',
+    thumb: '/images/projects/covpred-1.png',
+    tags: ['Python', 'Flask', 'React', 'Biopython'], award: null, col: 'PUBLIC HEALTH', date: 'Research',
+  },
+  {
     slug: 'veridion-x', headline: 'Bitcoin Lightning Bounty Marketplace Paying Investigators in Sats for Catching Corporate Greenwashing',
     deck: 'A gig economy for fraud detection — investigators earn Bitcoin for catching corporate ESG greenwashing. Oracle consensus via FROST; verdicts sealed on Bitcoin and published to Nostr.',
     thumb: '/images/projects/veridion-x-1.jpg',
@@ -14,12 +26,6 @@ const projects = [
     deck: 'VisionSentinel runs YOLOv8 object detection and Gemini scene analysis on raw video to surface timestamped incident reports with severity levels for first responders.',
     thumb: '/images/projects/visionsentinel-1.jpg',
     tags: ['Python', 'YOLOv8', 'Gemini API', 'Streamlit'], award: null, col: 'PUBLIC SAFETY & AI', date: 'Apr 2025',
-  },
-  {
-    slug: '3ducate', headline: 'AR Anatomical Platform with Generative AI Contextual Explanations',
-    deck: '3Ducate layers augmented reality over anatomical models, with an AI layer that explains any structure in natural language on demand.',
-    thumb: '/images/projects/3ducate-1.jpeg',
-    tags: ['Python', 'AR', 'Computer Vision', 'Generative AI'], award: '1st Place — HawkHack 2025', col: 'EDTECH & AR', date: 'Jan 2025',
   },
   {
     slug: 'siteiq', headline: 'Autonomous AI Agent Delivering Invest/Avoid Verdicts on NYC Real Estate',
@@ -45,12 +51,6 @@ const projects = [
     thumb: '/images/projects/dealscout-1.png',
     tags: ['React', 'Python', 'Azure'], award: null, col: 'E-COMMERCE', date: 'Aug 2023',
   },
-  {
-    slug: 'covpred', headline: 'End-to-End Epidemiology & Genomics Analytics Platform Built as Year-Long Thesis',
-    deck: 'CovPred integrates public health, DNA, and research datasets with AI-generated reports and epidemic-spread dashboards.',
-    thumb: '/images/projects/covpred-1.png',
-    tags: ['Python', 'CDC APIs', 'Gemini API', 'Bioinformatics'], award: null, col: 'RESEARCH', date: 'May 2024',
-  },
 ];
 ---
 <!DOCTYPE html>
@@ -58,7 +58,7 @@ const projects = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="All Projects — Shreeram Sankar's AI & Full-Stack Engineering Work" />
+  <meta name="description" content="Projects by Shreeram Sankar — generative AI, public-health analytics, and applied machine learning." />
   <title>All Projects — The Shreeram Chronicle</title>
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,12 +86,12 @@ const projects = [
         All Projects
       </h1>
       <p class="font-serif italic text-body-print text-ink-light mb-6 max-w-2xl">
-        Complete portfolio of shipped projects — from rapid hackathon prototypes to year-long production systems. Each represents an end-to-end delivery from conception to deployment.
+        Case studies in generative AI, public-health analytics, computer vision, and applied software. 3Ducate and CovPred are the research projects from the resume.
       </p>
       <div class="flex items-center gap-4 pb-6 flex-wrap">
         <span class="font-mono text-caption text-ink-faded">{projects.length} projects</span>
         <div class="flex-1 border-t border-ink"></div>
-        <span class="font-mono text-caption text-ink-faded">Most Recent First</span>
+        <span class="font-mono text-caption text-ink-faded">Resume Projects First</span>
       </div>
     </header>
 
