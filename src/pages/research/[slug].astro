@@ -1,0 +1,169 @@
+---
+import '../../styles/global.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function getStaticPaths() {
+  return ['mmsegnet', 'cataract-detection', 'hemoglobin-variations', 'genai-outbreak'].map(slug => ({ params: { slug } }));
+}
+
+function getPaper(slug: string) {
+  const papers: Record<string, any> = {
+    'mmsegnet': {
+      venue: 'IEEE Xplore',
+      title: 'Multimodal Fusion for Brain Medical Image Segmentation using MMSegNet',
+      date: '2024',
+      outlet: 'International Conference on Intelligent Technologies (CONIT)',
+      authors: 'Shreeram Sankar, D. V. Santhosh Kumar, P. Kumar, M. Rakesh Kumar',
+      tags: ['Medical Imaging', 'Multimodal Learning', 'Computer Vision'],
+      summary: 'A multimodal fusion model for brain medical image segmentation. The work combines information across imaging modalities so the fused result carries more diagnostic detail than any single scan.',
+      sections: [
+        {
+          heading: 'What the paper studies',
+          body: 'Multimodal medical images describe the same anatomy in different ways. This paper presents MMSegNet, a model that fuses those views for brain image segmentation and keeps the features that matter for diagnosis.',
+        },
+        {
+          heading: 'Where it was published',
+          body: 'The paper appears in the 2024 4th International Conference on Intelligent Technologies (CONIT) and is indexed on IEEE Xplore.',
+        },
+      ],
+      publicationUrl: 'https://ieeexplore.ieee.org/document/10627205/',
+      publicationLabel: 'Read on IEEE Xplore',
+    },
+    'cataract-detection': {
+      venue: 'IEEE Xplore',
+      title: 'Innovative Approaches in Cataract Detection: Exploring Transfer Learning and Image Segmentation Techniques',
+      date: '2024',
+      outlet: 'International Conference on Smart Systems for Applications in Electrical Sciences (ICSSES)',
+      authors: 'K. Vijay, S. Vishnu, Shreeram Sankar, Eashaan Manohar',
+      tags: ['Computer Vision', 'Transfer Learning', 'Medical Imaging'],
+      summary: 'A computer-vision study of cataract detection that uses transfer learning and image segmentation to tell healthy eyes from eyes with cataracts.',
+      sections: [
+        {
+          heading: 'What the paper studies',
+          body: 'Cataracts cloud the lens and are easier to treat when they are found early. The paper explores deep learning, transfer learning, and image segmentation as a way to detect cataracts in eye images.',
+        },
+        {
+          heading: 'Where it was published',
+          body: 'The paper was presented at ICSSES 2024 and is indexed on IEEE Xplore.',
+        },
+      ],
+      publicationUrl: 'https://ieeexplore.ieee.org/document/10561398/',
+      publicationLabel: 'Read on IEEE Xplore',
+    },
+    'hemoglobin-variations': {
+      venue: 'SSRN',
+      title: 'Comprehensive Analysis of Hemoglobin Gene Variations: Development and Application of a High-Throughput Bioinformatics Tool',
+      date: '2024',
+      outlet: 'SSRN',
+      authors: 'Shreeram Sankar, Vishnu S',
+      tags: ['Bioinformatics', 'Automation', 'Genomics'],
+      summary: 'A bioinformatics tool for collecting and organizing hemoglobin gene information, built to support a structured analysis of gene types, transcription, evolution, and related disorders.',
+      sections: [
+        {
+          heading: 'What the paper studies',
+          body: 'Hemoglobin has been a foundation of molecular medicine. This paper describes a high-throughput bioinformatics tool that gathers the records needed to analyze hemoglobin gene variations and present them in a structured way.',
+        },
+        {
+          heading: 'Where it was published',
+          body: 'The paper is posted on SSRN. The public record is abstract 5020429.',
+        },
+      ],
+      publicationUrl: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5020429',
+      publicationLabel: 'Read on SSRN',
+    },
+    'genai-outbreak': {
+      venue: 'ProQuest',
+      title: 'Gen-AI Enabled Analytics Dashboard for SARS-CoV-2 Evolution and Outbreak Analysis',
+      date: '2026',
+      outlet: 'New York University Tandon School of Engineering',
+      authors: 'Shreeram Sankar',
+      tags: ['Generative AI', 'Genomics', 'Public Health'],
+      summary: 'Master’s thesis on a generative-AI analytics dashboard for studying SARS-CoV-2 evolution and outbreak patterns. Filed with ProQuest Dissertations & Theses.',
+      sections: [
+        {
+          heading: 'What the thesis covers',
+          body: 'The thesis builds a GenAI-enabled analytics dashboard for SARS-CoV-2 evolution and outbreak analysis. It sits in the same line of work as the public-health and genomic analytics on this site: bringing epidemiological and genomic signals into one place for monitoring and reporting.',
+        },
+        {
+          heading: 'Where it was published',
+          body: 'New York University Tandon School of Engineering, ProQuest Dissertations & Theses, 2026. Publication number 32402591.',
+        },
+      ],
+      publicationUrl: 'https://www.proquest.com/openview/b142d9d4ce3d72145898c7c30f4b1e98/1?pq-origsite=gscholar&cbl=18750&diss=y',
+      publicationLabel: 'Read on ProQuest',
+    },
+  };
+  return papers[slug];
+}
+
+const { slug } = Astro.params;
+const paper = getPaper(slug);
+if (!paper) return Astro.redirect('/');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={paper.summary} />
+  <title>{paper.title} — Shreeram Sankar</title>
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Playfair+Display+SC:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" />
+</head>
+<body class="bg-paper">
+
+  <nav class="sticky top-0 z-50 bg-paper border-b-2 border-ink no-print">
+    <div class="max-w-4xl mx-auto px-4 flex items-center justify-between h-9">
+      <a href={`${base}/#research`} class="font-mono text-caption uppercase tracking-widest text-ink hover:text-ink-light transition-colors">← Research</a>
+      <a href={base + '/'} class="font-mono text-caption uppercase tracking-widest text-ink-faded hover:text-ink transition-colors hidden md:block">Home</a>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pb-24">
+    <header class="pt-10 pb-8 border-b-2 border-ink">
+      <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
+        <span class="section-label">{paper.venue}</span>
+        <span class="font-mono text-caption text-ink-faded">{paper.date}</span>
+      </div>
+      <h1 class="font-display font-black text-ink leading-tight mb-4 text-balance" style="font-size: clamp(1.8rem, 4.5vw, 3.2rem);">{paper.title}</h1>
+      <p class="font-serif italic text-body-print text-ink-light mb-6 text-lg max-w-3xl">{paper.summary}</p>
+      <div class="border-t border-b border-ink py-3 space-y-1">
+        <p class="font-mono text-caption text-ink uppercase tracking-wider">{paper.outlet}</p>
+        <p class="font-serif text-ink-light">{paper.authors}</p>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {paper.tags.map((tag: string) => <span class="font-mono text-caption border border-ink px-2 py-0.5 text-ink text-xs">{tag}</span>)}
+      </div>
+    </header>
+
+    <section class="py-8 border-b-2 border-ink">
+      <div class="space-y-8">
+        {paper.sections.map((section: any) => (
+          <div class="border-b border-ink pb-8 last:border-0 last:pb-0">
+            <h2 class="font-display font-bold text-ink mb-4" style="font-size: 1.5rem;">{section.heading}</h2>
+            <p class="font-serif text-body-print text-ink-light leading-relaxed">{section.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="py-8 border-b-2 border-ink">
+      <p class="section-label mb-3">Original publication</p>
+      <a
+        href={paper.publicationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-caption uppercase tracking-widest border-2 border-ink px-6 py-3 hover:bg-ink hover:text-paper transition-all inline-block"
+      >
+        {paper.publicationLabel} →
+      </a>
+    </section>
+
+    <section class="pt-8">
+      <a href={`${base}/#research`} class="font-mono text-caption uppercase tracking-widest border-2 border-ink px-6 py-3 hover:bg-ink hover:text-paper transition-all inline-block">← Back to Research</a>
+    </section>
+  </main>
+</body>
+</html>

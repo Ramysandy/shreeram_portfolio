@@ -28,24 +28,24 @@ const selectedWork = [
 
 const publications = [
   {
+    slug: 'mmsegnet',
     venue: 'IEEE Xplore',
     title: 'Multimodal Fusion for Brain Medical Image Segmentation using MMSegNet',
-    href: 'https://ieeexplore.ieee.org/document/10627205/',
   },
   {
+    slug: 'cataract-detection',
     venue: 'IEEE Xplore',
     title: 'Innovative Approaches in Cataract Detection',
-    href: 'https://ieeexplore.ieee.org/document/10561398/',
   },
   {
+    slug: 'hemoglobin-variations',
     venue: 'SSRN',
     title: 'Comprehensive Analysis of Hemoglobin Gene Variations',
-    href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5020429',
   },
   {
+    slug: 'genai-outbreak',
     venue: 'ProQuest',
-    title: 'GenAI Genomic Outbreak Intelligence System',
-    href: '',
+    title: 'Gen-AI Enabled Analytics Dashboard for SARS-CoV-2 Evolution and Outbreak Analysis',
   },
 ];
 
@@ -312,24 +312,15 @@ const experience = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {publications.map((paper, i) => (
-          paper.href ? (
-            <a
-              href={paper.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="border-2 border-ink p-5 bg-paper animate-on-scroll block hover:bg-column-bg transition-colors"
-              style={`animation-delay: ${i * 60}ms`}
-            >
-              <span class="section-label text-ink block mb-2">{paper.venue}</span>
-              <h3 class="font-display font-bold text-ink leading-tight mb-3" style="font-size:1.15rem;">{paper.title}</h3>
-              <span class="font-mono text-caption uppercase tracking-wider text-ink border-b-2 border-ink">Read publication →</span>
-            </a>
-          ) : (
-            <article class="border-2 border-ink p-5 bg-paper animate-on-scroll" style={`animation-delay: ${i * 60}ms`}>
-              <span class="section-label text-ink block mb-2">{paper.venue}</span>
-              <h3 class="font-display font-bold text-ink leading-tight" style="font-size:1.15rem;">{paper.title}</h3>
-            </article>
-          )
+          <a
+            href={`${base}/research/${paper.slug}`}
+            class="border-2 border-ink p-5 bg-paper animate-on-scroll block hover:bg-column-bg transition-colors"
+            style={`animation-delay: ${i * 60}ms`}
+          >
+            <span class="section-label text-ink block mb-2">{paper.venue}</span>
+            <h3 class="font-display font-bold text-ink leading-tight mb-3" style="font-size:1.15rem;">{paper.title}</h3>
+            <span class="font-mono text-caption uppercase tracking-wider text-ink border-b-2 border-ink">Read the paper →</span>
+          </a>
         ))}
       </div>
     </section>
