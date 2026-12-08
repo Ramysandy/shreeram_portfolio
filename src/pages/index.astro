@@ -7,11 +7,20 @@ const editionMonth = today.toLocaleDateString('en-US', { month: 'long', year: 'n
 
 const selectedWork = [
   {
+    slug: 'genai-outbreak',
+    path: 'research',
+    headline: 'GenAI Dashboard for SARS-CoV-2 Evolution and Outbreak Analysis',
+    deck: 'NYU Tandon master’s thesis. A generative-AI analytics dashboard for genomic evolution and outbreak analysis, filed with ProQuest.',
+    tags: ['Generative AI', 'Python', 'Genomics'],
+    award: 'M.S. Thesis · ProQuest',
+    col: 'THESIS',
+  },
+  {
     slug: '3ducate',
     path: 'award',
     headline: 'AR Anatomy Platform Takes First Place with a Gemini Explanation Engine',
-    deck: '3Ducate is an interactive AR learning platform built with React, Three.js, and MediaPipe, with generative explanations for anatomical structures.',
-    tags: ['Python', 'React', 'Three.js', 'MediaPipe', 'Gemini'],
+    deck: 'Interactive AR learning platform in React, Three.js, and MediaPipe, with generative explanations for anatomical structures.',
+    tags: ['React', 'Three.js', 'MediaPipe', 'Gemini'],
     award: '1st Place — HawkHack 2025',
     col: 'EDTECH & AR',
   },
@@ -19,8 +28,8 @@ const selectedWork = [
     slug: 'covpred',
     path: 'project',
     headline: 'Public-Health Platform Fuses CDC, Mortality, Wastewater, and Genomic Data',
-    deck: 'CovPred consolidates epidemiological and genomic datasets through API-driven ETL, then supports monitoring and analytical reporting.',
-    tags: ['Python', 'Flask', 'React', 'SQL', 'Biopython'],
+    deck: 'API-driven ETL that consolidates epidemiological and genomic datasets for monitoring and reporting.',
+    tags: ['Python', 'Flask', 'React', 'Biopython'],
     award: 'Computational Research',
     col: 'PUBLIC HEALTH',
   },
@@ -65,7 +74,11 @@ const experience = [
     company: 'NYU Tandon School of Engineering',
     location: 'New York, USA',
     dates: 'Aug 2024 – Present',
-    gist: 'Studies how natural-language instructions change the security and reliability of LLM coding agents, and builds Python evaluation frameworks to measure that behavior.',
+    gist: 'Studies how natural-language instructions change the security and reliability of LLM coding agents.',
+    highlights: [
+      'Python evaluation frameworks with FastAPI, telemetry, and deterministic checks',
+      'Experiments on authentication, authorization, rate limiting, and input validation',
+    ],
   },
   {
     slug: 'wow-payments',
@@ -73,7 +86,11 @@ const experience = [
     company: 'WOW Payments',
     location: 'New York, USA',
     dates: 'May 2025 – Aug 2025',
-    gist: 'Built FastAPI services and multi-agent email outreach, and cut backend verification turnaround from three days to under 12 hours.',
+    gist: 'FastAPI services and multi-agent email outreach for campaign execution.',
+    highlights: [
+      'Cut backend verification turnaround from three days to under 12 hours',
+      'Validation, exception handling, and automated notifications for inconsistent data',
+    ],
   },
   {
     slug: 'virtusa',
@@ -81,7 +98,11 @@ const experience = [
     company: 'Virtusa',
     location: 'Chennai, India',
     dates: 'Aug 2023 – Dec 2023',
-    gist: 'Built Python and SQL ETL pipelines and a vendor carbon-footprint dashboard. Validation work contributed to a reported 58% gain in data input consistency.',
+    gist: 'Python and SQL ETL, plus a vendor carbon-footprint dashboard in Power BI.',
+    highlights: [
+      'Validation work contributed to a reported 58% gain in data input consistency',
+      'Automated collection so downstream analytics needed less manual cleanup',
+    ],
   },
   {
     slug: 'urbaser-sumeet',
@@ -89,7 +110,11 @@ const experience = [
     company: 'Urbaser Sumeet',
     location: 'Chennai, India',
     dates: 'Feb 2023 – Oct 2023',
-    gist: 'Built internal admin and reporting tools in Python, React, and SQL, and automated record validation with UiPath.',
+    gist: 'Internal admin and reporting tools in Python, React, and SQL.',
+    highlights: [
+      'Automated record validation with Python, SQL, and UiPath',
+      'Reporting for employee tracking and operational monitoring',
+    ],
   },
 ];
 ---
@@ -116,16 +141,23 @@ const experience = [
   <nav class="sticky top-0 z-50 bg-paper border-b-2 border-ink no-print" aria-label="Site navigation">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-9">
       <div class="flex items-center gap-6 overflow-x-auto">
-        {['Lead Story', 'Dispatches', 'Selected Work', 'Research', 'Skills', 'Contact'].map(sec => (
+        {[
+          ['About', '#lead-story'],
+          ['Experience', '#dispatches'],
+          ['Work', '#selected-work'],
+          ['Research', '#research'],
+          ['Skills', '#skills'],
+          ['Contact', '#contact'],
+        ].map(([label, href]) => (
           <a
-            href={`#${sec.toLowerCase().replace(/ /g, '-')}`}
+            href={href}
             class="font-mono text-caption uppercase tracking-widest text-ink-faded hover:text-accent-sepia whitespace-nowrap transition-colors duration-150"
           >
-            {sec}
+            {label}
           </a>
         ))}
       </div>
-      <span class="font-mono text-caption text-ink-faded hidden md:block" style="font-size: 0.65rem;">© {today.getFullYear()}</span>
+      <a href="mailto:sshreeramsankar@gmail.com" class="font-mono text-caption uppercase tracking-widest text-ink border border-ink px-2 py-0.5 hover:bg-ink hover:text-paper whitespace-nowrap hidden sm:inline-block">Email</a>
     </div>
   </nav>
 
@@ -137,30 +169,31 @@ const experience = [
     <header class="pt-8 pb-0 animate-on-scroll" id="lead-story">
       <div class="rule-thick mb-1"></div>
       <div class="flex items-center justify-between mb-1">
-        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded">Est. 2020 · New York, NY</span>
-        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded hidden sm:block">Vol. VII</span>
-        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded text-right">{editionMonth}</span>
+        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded">The Shreeram Chronicle</span>
+        <span class="font-mono text-caption uppercase tracking-widest text-ink-faded text-right">New York · {editionMonth}</span>
       </div>
       <div class="rule-thin mb-2"></div>
 
-      <!-- Masthead with decorative elements -->
-      <div class="text-center py-4 md:py-6 border-b-2 border-ink relative overflow-hidden halftone-overlay">
-        <div class="absolute inset-0 opacity-5 bg-gradient-to-br from-accent-sepia via-transparent to-accent-rust pointer-events-none"></div>
-        <p class="font-mono text-caption uppercase tracking-[0.4em] text-ink-faded mb-2 relative z-10">The</p>
-        <h1 class="font-display font-black uppercase leading-none tracking-tight text-ink relative z-10"
-            style="font-size: clamp(2.8rem, 9vw, 7.5rem); text-shadow: 2px 2px 0 rgba(0,0,0,0.06);">
-          Shreeram Chronicle
+      <div class="text-center py-4 md:py-6 border-b-2 border-ink relative overflow-hidden">
+        <p class="font-mono text-caption uppercase tracking-[0.35em] text-ink-faded mb-2">AI/ML Engineer</p>
+        <h1 class="font-display font-black uppercase leading-none tracking-tight text-ink"
+            style="font-size: clamp(2.6rem, 8vw, 6.5rem);">
+          Shreeram Sankar
         </h1>
-        <p class="font-mono text-caption uppercase tracking-[0.35em] text-ink-faded mt-2 relative z-10">
-          AI/ML&nbsp;Engineer&nbsp;·&nbsp;Generative&nbsp;AI&nbsp;·&nbsp;Multi‑Agent&nbsp;Systems
+        <p class="font-mono text-caption uppercase tracking-[0.22em] text-ink-faded mt-3">
+          Generative AI · Multi-Agent Systems · LLM Evaluation
         </p>
       </div>
 
-      <div class="flex items-center gap-4 py-2 border-b border-ink flex-wrap">
-        <span class="ink-stamp animate-stamp">Breaking</span>
-        <p class="font-serif italic text-deck text-ink-light text-balance">
-          "AI/ML engineer focused on generative AI, multi-agent systems, LLM evaluation, and Python systems that hold up under real workloads."
-        </p>
+      <div class="flex items-center justify-between gap-4 py-3 border-b border-ink flex-wrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="ink-stamp">Open to roles</span>
+          <p class="font-serif italic text-ink-light">Generative AI, multi-agent systems, and Python backends.</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="mailto:sshreeramsankar@gmail.com" class="font-mono text-caption uppercase tracking-widest border-2 border-ink px-4 py-2 hover:bg-ink hover:text-paper transition-all">Email</a>
+          <a href="https://linkedin.com/in/shreeramsankar" target="_blank" rel="noopener noreferrer" class="font-mono text-caption uppercase tracking-widest border-2 border-ink px-4 py-2 hover:bg-ink hover:text-paper transition-all">LinkedIn</a>
+        </div>
       </div>
     </header>
 
@@ -169,30 +202,24 @@ const experience = [
     ════════════════════════════════════════════ -->
     <section class="grid grid-cols-1 md:grid-cols-12 gap-0 border-b-2 border-ink mt-0 animate-on-scroll" aria-label="About Shreeram">
       <div class="md:col-span-8 md:border-r border-ink py-6 pr-0 md:pr-6">
-        <div class="dateline mb-2">New York, NY — Special Report</div>
         <h2 class="font-display font-black text-ink leading-tight mb-3 text-balance"
-            style="font-size: clamp(1.6rem, 4vw, 3rem);">
-          AI/ML Engineer Builds Generative Systems, Agent Workflows, and Evaluation Frameworks
+            style="font-size: clamp(1.6rem, 4vw, 2.6rem);">
+          I build generative systems, then measure whether they behave.
         </h2>
-        <div class="rule-thin mb-3"></div>
-        <div class="byline mb-4">By SHREERAM SANKAR · NYC</div>
+        <div class="rule-thin mb-4"></div>
 
-        <p class="font-serif text-body-print text-ink-light drop-cap mb-3">
-          Shreeram Sankar is an AI/ML engineer and computer scientist completing an M.S. in Computer Science at NYU Tandon, with a B.E. from Anna University. His work sits at the intersection of generative AI, multi-agent architectures, LLM evaluation, and backend engineering.
-        </p>
         <p class="font-serif text-body-print text-ink-light mb-3">
-          He builds Python applications and FastAPI and Flask services, automated evaluation frameworks, and data-processing workflows. Research covers LLM security, agent reliability, deterministic validation, and hallucination mitigation.
+          AI/ML engineer with an M.S. in Computer Science from NYU Tandon and a B.E. from Anna University. I work on generative AI, multi-agent architectures, LLM evaluation, and the Python services underneath them.
         </p>
         <p class="font-serif text-body-print text-ink-light mb-4">
-          Recent work includes LLM coding-agent security research at NYU, multi-agent campaign systems at WOW Payments, ETL and carbon-footprint analytics at Virtusa, and internal data applications at Urbaser Sumeet. Published research spans medical imaging, cataract detection, hemoglobin variation, and genomic outbreak intelligence.
+          Current research at NYU looks at the security and reliability of LLM coding agents. Before that I shipped FastAPI and multi-agent workflows at WOW Payments, ETL and carbon analytics at Virtusa, and internal tools at Urbaser Sumeet. Published work covers medical imaging, cataract detection, hemoglobin variation, and a ProQuest thesis on SARS-CoV-2 outbreak analytics.
         </p>
 
-        <!-- Stats row with vintage styling -->
         <div class="grid grid-cols-3 gap-0 border-t-2 border-b-2 border-ink py-3 mt-4">
           {[
-            { stat: 'M.S.', label: 'NYU Computer Science' },
-            { stat: '4', label: 'Research Papers' },
+            { stat: '<12h', label: 'Verification turnaround' },
             { stat: '1st', label: 'HawkHack 2025' },
+            { stat: '4', label: 'Publications' },
           ].map((item, i) => (
             <div class={`text-center ${i < 2 ? 'border-r border-ink' : ''} px-2`}>
               <div class="font-display font-black text-ink" style="font-size:2.2rem;">{item.stat}</div>
@@ -205,12 +232,10 @@ const experience = [
       <!-- Col 2: Sidebar with education + article CTA -->
       <div class="md:col-span-4 py-6 pl-0 md:pl-6">
         <!-- Recent Articles CTA Button -->
-        <div class="border-2 border-ink p-4 mb-4 bg-paper text-center">
-          <p class="section-label mb-3 font-bold">Research</p>
-          <a href="#research" class="font-display font-bold text-ink border-b-2 border-ink hover:bg-column-bg px-3 py-2 inline-block transition-all">
-            Four published papers
-          </a>
-          <p class="text-xs text-ink-faded mt-3 italic">IEEE Xplore, SSRN, and ProQuest</p>
+        <div class="border-2 border-ink p-4 mb-4">
+          <p class="section-label mb-2 font-bold">Now</p>
+          <p class="font-serif font-bold text-sm text-ink leading-tight">AI Researcher, NYU Tandon</p>
+          <p class="font-serif text-sm text-ink-light mt-1">LLM security, agent reliability, and deterministic evaluation of coding agents.</p>
         </div>
 
         <div class="border-2 border-ink p-4 mb-4">
@@ -252,9 +277,9 @@ const experience = [
     ════════════════════════════════════════════ -->
     <section id="dispatches" class="py-8 border-b-2 border-ink animate-on-scroll" aria-label="Work experience">
       <div class="flex items-center gap-3 mb-1">
-        <span class="section-label">Dispatches from the Field</span>
+        <span class="section-label">Experience</span>
         <div class="flex-1 border-t border-ink"></div>
-        <span class="section-label">Work Experience</span>
+        <span class="section-label">New York · Chennai</span>
       </div>
       <div class="rule-double mb-6"></div>
 
@@ -264,7 +289,12 @@ const experience = [
             <span class="ink-stamp mb-3 block w-fit bg-column-bg">{job.dates}</span>
             <h3 class="font-display font-bold text-ink leading-tight mb-0.5" style="font-size:1.3rem;">{job.role}</h3>
             <p class="font-mono text-caption uppercase tracking-wider text-ink mb-2">{job.company} · {job.location}</p>
-            <p class="font-serif text-body-print text-ink-light mb-3 italic">{job.gist}</p>
+            <p class="font-serif text-body-print text-ink-light mb-2">{job.gist}</p>
+            <ul class="mb-3 space-y-1">
+              {job.highlights.map((line) => (
+                <li class="font-serif text-sm text-ink-light pl-3 border-l border-ink">{line}</li>
+              ))}
+            </ul>
             <a href={`${base}/work/${job.slug}`} class="read-more-btn">View Full Details →</a>
           </div>
         ))}
@@ -282,7 +312,7 @@ const experience = [
       </div>
       <div class="rule-double mb-6"></div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
         {selectedWork.map((p, i) => (
           <article class="article-card border-2 border-ink animate-on-scroll" style={`animation-delay: ${i * 80}ms`}>
             <div class="flex items-center justify-between mb-2">
@@ -349,14 +379,13 @@ const experience = [
       <div class="rule-double mb-6"></div>
 
       <!-- 6-column grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-0 border border-ink">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 border border-ink">
         {Object.entries(skills).map(([cat, items], i) => (
-          <div class={`p-3 border-r border-b border-ink last:border-r-0 ${i % 6 < 5 ? 'md:border-r' : 'md:border-r-0'} animate-on-scroll`} style={`animation-delay: ${i * 50}ms`}>
-            <div class="rule-thick mb-2 border-ink"></div>
-            <p class="section-label text-ink font-bold text-xs mb-2">{cat}</p>
-            <ul class="space-y-0.5">
+          <div class="p-4 border-b border-r border-ink" style={`animation-delay: ${i * 50}ms`}>
+            <p class="section-label text-ink font-bold mb-3">{cat}</p>
+            <ul class="flex flex-wrap gap-1">
               {items.map(item => (
-                <li><span class="tag-badge text-xs">{item}</span></li>
+                <li><span class="tag-badge">{item}</span></li>
               ))}
             </ul>
           </div>
@@ -381,8 +410,8 @@ const experience = [
             Open to AI/ML Roles and Research Collaborations
           </h2>
           <div class="rule-thin mb-4 border-ink"></div>
-          <p class="font-serif text-body-print text-ink-light drop-cap mb-4">
-            I build generative AI systems, multi-agent workflows, evaluation frameworks, and Python backends. Happy to talk about full-time roles, research, and applied machine-learning work.
+          <p class="font-serif text-body-print text-ink-light mb-4">
+            I am looking for AI/ML engineering roles where the work is generative systems, agent workflows, evaluation, or the Python services behind them.
           </p>
           <p class="font-serif text-body-print text-ink-light mb-6">
             Based in New York. M.S. in Computer Science at NYU Tandon.
@@ -430,8 +459,8 @@ const experience = [
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <p class="font-display font-black uppercase text-ink" style="font-size:1.4rem; letter-spacing:-0.01em;">The Shreeram Chronicle</p>
-          <p class="font-mono text-caption uppercase tracking-widest text-ink-faded">Edition {today.getFullYear()} · All Dispatches Archived</p>
+          <p class="font-display font-black uppercase text-ink" style="font-size:1.4rem; letter-spacing:-0.01em;">Shreeram Sankar</p>
+          <p class="font-mono text-caption uppercase tracking-widest text-ink-faded">AI/ML Engineer · New York</p>
         </div>
 
         <div class="flex items-center gap-4">
